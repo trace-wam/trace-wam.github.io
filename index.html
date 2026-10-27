@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Trace-WAM learns robot control with auxiliary 3D motion prediction. Explore real-world executions and simulation benchmarks on LIBERO, LIBERO-Plus, and RoboCasa-GR1.">
+  <meta property="og:title" content="Trace-WAM: Learning to Act via 3D Motion Prediction for World Action Models">
+  <meta property="og:description" content="Same points, across space and time. Motion supervision for World Action Models.">
+  <meta property="og:type" content="website">
+  <title>Trace-WAM: Learning to Act via 3D Motion Prediction for World Action Models</title>
+  <link rel="icon" href="assets/favicon.svg?v=trace-20261019" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=corresponding-20261021">
+  <script src="site-config.js?v=corresponding-20261021" defer></script>
+  <script src="results.js?v=trace-20261019" defer></script>
+  <script src="rollouts.js?v=trace-20261019" defer></script>
+  <script src="app.js?v=authors-20261021" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="#" aria-label="Trace-WAM home"><span class="brand-dot"></span>Trace-WAM</a>
+  <nav aria-label="Main navigation"><a href="#idea">Overview</a><a href="#method">Method</a><a href="#real-world">Real world</a><a href="#simulation">Simulation</a><a href="#results">Results</a></nav>
+  <a class="nav-paper paper-link" href="assets/paper.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <svg class="hero-trails hero-trails-left" viewBox="0 0 240 360" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="#218c9d" stroke-width="1.5"><path d="M-20 325C65 278 15 168 137 68"/><path d="M-35 310C58 266 38 160 161 53"/><path d="M-46 294C49 247 62 149 181 47"/></g>
+      <g stroke="#9162b1" stroke-width="1.5"><path d="M-24 226C44 234 71 105 164 125"/><path d="M-35 243C55 244 83 122 181 143"/></g>
+      <g fill="#218c9d"><circle cx="137" cy="68" r="3.5"/><circle cx="161" cy="53" r="3"/><circle cx="181" cy="47" r="2.5"/></g><g fill="#9162b1"><circle cx="164" cy="125" r="3.5"/><circle cx="181" cy="143" r="3"/></g>
+    </svg>
+    <svg class="hero-trails hero-trails-right" viewBox="0 0 240 360" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="#9162b1" stroke-width="1.5"><path d="M270 315C155 279 229 138 89 75"/><path d="M280 293C167 266 204 117 67 69"/><path d="M281 269C182 240 179 109 45 71"/></g>
+      <g stroke="#218c9d" stroke-width="1.5"><path d="M269 209C189 209 167 143 80 163"/><path d="M268 229C183 232 155 161 62 184"/></g>
+      <g fill="#9162b1"><circle cx="89" cy="75" r="3.5"/><circle cx="67" cy="69" r="3"/><circle cx="45" cy="71" r="2.5"/></g><g fill="#218c9d"><circle cx="80" cy="163" r="3.5"/><circle cx="62" cy="184" r="3"/></g>
+    </svg>
+    <div class="eyebrow"><span></span> Motion for action · World Action Models</div>
+    <h1 id="hero-title"><span class="hero-brand">Trace-WAM</span><span class="hero-title">Learning to Act via<br class="desktop-break"> 3D Motion Prediction</span></h1>
+    <p class="hero-subtitle">for World Action Models</p>
+    <div id="authors" class="authors" hidden></div><div id="affiliations" class="affiliations" hidden></div>
+    <p class="corresponding-note"><sup>†</sup> Corresponding authors</p>
+    <p class="hero-description">Learning how the robot and objects move.<br>Turning future 3D motion into better actions.</p>
+    <div class="hero-actions"><a class="button primary paper-link" href="assets/paper.pdf" target="_blank" rel="noopener"><svg width="17" height="18" viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="M4 1h8l5 5v15H4zM12 1v6h5M7 12h7M7 16h7" stroke="currentColor" stroke-width="1.5"/></svg> Read the paper</a><a class="button secondary" href="#real-world">Watch the robot <span aria-hidden="true">↓</span></a><span id="extra-links"></span></div>
+    <div class="hero-gallery" aria-label="From motion prediction to robot manipulation">
+      <figure class="hero-motion"><div class="media-label"><i></i> Predicting motion</div><img src="assets/images/motion_libero.png" alt="Predicted point trajectories over a LIBERO robot and moka pot" width="256" height="256"><figcaption>Same points.<br><strong>Across space and time.</strong></figcaption></figure>
+      <figure class="hero-execution"><div class="media-label"><i></i> Learning to act</div><video id="hero-video" muted loop playsinline preload="none" poster="assets/images/drawer.png" aria-label="Trace-WAM places an object in a drawer and closes it"><source src="assets/videos/drawer.mp4" type="video/mp4"></video><button class="play-toggle" type="button" data-video="hero-video" aria-label="Play hero demonstration"><span aria-hidden="true">▶</span><span>Play demonstration</span></button><figcaption>From simulation<br>to real-world manipulation</figcaption></figure>
+    </div>
+    <div class="metric-strip" aria-label="Trace-WAM success rates"><div><strong>98.7<span>%</span></strong><span>LIBERO</span></div><div><strong>84.5<span>%</span></strong><span>LIBERO-Plus</span></div><div><strong>80.3<span>%</span></strong><span>RoboCasa-GR1 · Full data</span></div><div><strong>85.0<span>%</span></strong><span>Real world · Average</span></div></div>
+  </section>
+
+  <section class="section wrap idea-section" id="idea" aria-labelledby="idea-title">
+    <div class="section-index">01 / The idea</div>
+    <div class="idea-layout"><h2 id="idea-title">The future is more<br>than appearance.<br><em>It is motion.</em></h2><div class="prose"><p>World Action Models couple future visual prediction with action generation. But successful manipulation depends on how the robot and task-relevant objects move—not just how the next frame looks.</p><p>Trace-WAM adds future 3D motion prediction as an auxiliary objective. Tracking the same points through time captures both image-plane displacement and depth change, providing a direct learning signal for interaction dynamics.</p><p class="key-line">Learn with future motion.<br>Act from current observations.</p></div></div>
+  </section>
+
+  <section class="section method-section" id="method" aria-labelledby="method-title"><div class="wrap">
+    <div class="section-index">02 / The method</div>
+    <div class="section-heading"><div><h2 id="method-title">Three experts.<br>One efficient policy.</h2><p>Joint training enriches the representations used for action generation.</p></div></div>
+    <figure class="paper-architecture">
+      <a class="architecture-image-link" href="assets/architecture.pdf" target="_blank" rel="noopener" aria-label="Open the full-resolution Trace-WAM architecture figure in a new tab"><img src="assets/images/architecture.png?v=trace-20261019" width="1776" height="779" loading="lazy" alt="Trace-WAM architecture: video, motion, and action experts in a Mixture-of-Transformer, with training and inference attention masks. Future video and 3D motion prediction provide training-only supervision."></a>
+      <figcaption><p><strong>Tri-MoT architecture.</strong> Three Transformer experts jointly learn video prediction, 3D motion prediction, and action generation. At inference, action denoising uses cached visual features; future-video and motion prediction are removed.</p><a href="assets/architecture.pdf" target="_blank" rel="noopener">View full resolution <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <div class="method-notes"><article><span>01</span><h3>Same points, through time</h3><p>Persistent point correspondence ties the robot and objects to their future trajectories.</p></article><article><span>02</span><h3>Beyond the image plane</h3><p>Image displacement and depth change describe motion in a unified reference-camera frame.</p></article><article><span>03</span><h3>Auxiliary at training time</h3><p>Deployment uses a single visual forward pass and action denoising, without future motion generation.</p></article></div>
+  </div></section>
+
+  <section class="section wrap" id="real-world" aria-labelledby="real-title">
+    <div class="section-index">03 / Real-world manipulation</div>
+    <div class="section-heading"><div><h2 id="real-title">Motion learned.<br>Actions grounded.</h2><p>Three tasks on a Piper robot, from precise placement to sustained interaction.</p></div><div class="section-stat"><strong>85.0<small>%</small></strong><span>average success rate</span></div></div>
+    <div class="video-grid real-grid">
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/bread.png" aria-label="Place Bread successful execution"><source src="assets/videos/bread.mp4" type="video/mp4"></video><span class="video-tag">Real world</span></div><div class="video-heading"><h3>Place Bread</h3><span>85%</span></div><p>Place the bread in the bowl.</p></article>
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/drawer.png" aria-label="Place and Close Drawer successful execution"><source src="assets/videos/drawer.mp4" type="video/mp4"></video><span class="video-tag">Real world</span></div><div class="video-heading"><h3>Place and Close Drawer</h3><span>95%</span></div><p>Place the object inside, then close the drawer.</p></article>
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/wipe.png" aria-label="Wipe Blackboard successful execution"><source src="assets/videos/wipe.mp4" type="video/mp4"></video><span class="video-tag">Real world</span></div><div class="video-heading"><h3>Wipe Blackboard</h3><span>75%</span></div><p>Erase the chalk markings from the board.</p></article>
+    </div>
+    <div class="video-footnote"><span>Representative successful executions · 20 evaluation trials per task and method</span><button class="text-button pause-all" type="button">Pause all videos <span aria-hidden="true">Ⅱ</span></button></div>
+    <p class="real-takeaway"><strong>+21.7 percentage points</strong> in average success over Fast-WAM. <a href="#results">Explore the complete results ↓</a></p>
+  </section>
+
+  <section class="section simulation-section" id="simulation" aria-labelledby="sim-title"><div class="wrap">
+    <div class="section-index">04 / Simulation</div><div class="section-heading"><div><h2 id="sim-title">Across tasks.<br>Across environments.</h2><p>From diverse manipulation tasks to seven dimensions of distribution shift.</p></div><div class="segmented" role="group" aria-label="Simulation environment"><button class="active" type="button" data-sim="libero" aria-pressed="true">LIBERO</button><button type="button" data-sim="plus" aria-pressed="false">LIBERO-Plus</button><button type="button" data-sim="gr1" aria-pressed="false">RoboCasa-GR1</button></div></div>
+    <div id="sim-gr1" class="video-grid" hidden>
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/gr1-drawer.png" aria-label="RoboCasa-GR1 can placement and drawer closing"><source src="assets/videos/gr1-drawer.mp4" type="video/mp4"></video></div><h3>Place the can and close the drawer</h3><p>RoboCasa-GR1</p></article>
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/gr1-cabinet.png" aria-label="RoboCasa-GR1 bottle placement and cabinet closing"><source src="assets/videos/gr1-cabinet.mp4" type="video/mp4"></video></div><h3>Place the bottle and close the cabinet</h3><p>RoboCasa-GR1</p></article>
+      <article class="video-card"><div class="video-frame"><video controls muted loop playsinline preload="none" poster="assets/images/gr1-pot.png" aria-label="RoboCasa-GR1 transfer from tray to pot"><source src="assets/videos/gr1-pot.mp4" type="video/mp4"></video></div><h3>Transfer an object from tray to pot</h3><p>RoboCasa-GR1</p></article>
+    </div>
+    <div id="sim-libero" class="rollout-browser"><div class="rollout-filters" role="group" aria-label="LIBERO task suite"></div><div class="rollout-caption"><h3></h3><p></p></div><div class="rollout-grid"></div></div>
+    <div id="sim-plus" class="rollout-browser" hidden><div class="rollout-filters" role="group" aria-label="LIBERO-Plus perturbation dimension"></div><div class="rollout-caption"><h3></h3><p></p></div><div class="rollout-grid"></div></div>
+    <div class="video-footnote"><span>Representative successful rollouts · Click a video to play</span><button class="text-button pause-all" type="button">Pause all videos <span aria-hidden="true">Ⅱ</span></button></div>
+  </div></section>
+
+  <section class="section wrap results-section" id="results" aria-labelledby="results-title">
+    <div class="section-index">05 / Benchmarks</div><div class="section-heading"><div><h2 id="results-title">Stronger action learning.</h2><p>Success rates across three simulation benchmarks.</p></div></div>
+    <div class="benchmark-tabs" role="group" aria-label="Benchmark selection"><button class="active" type="button" data-benchmark="plus" aria-pressed="true">LIBERO-Plus</button><button type="button" data-benchmark="libero" aria-pressed="false">LIBERO</button><button type="button" data-benchmark="gr1" aria-pressed="false">RoboCasa-GR1</button></div>
+    <div class="benchmark-panel"><div class="benchmark-context"><div><h3 id="benchmark-title"></h3><p id="benchmark-description"></p></div><span class="method-count" id="method-count"></span></div><div class="table-scroll benchmark-table-wrap" id="benchmark-table" tabindex="0" role="region" aria-label="Detailed benchmark results"></div><p class="result-source" id="result-source"></p></div>
+  </section>
+  <section class="paper-section wrap" id="paper" aria-labelledby="paper-title">
+    <div class="paper-intro"><span class="section-index">06 / The paper</span><h2 id="paper-title">Learning motion.<br>Improving action.</h2><p>Explore the full method, experimental results, and the details behind motion-auxiliary learning.</p><a class="button primary paper-link" href="assets/paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a></div>
+    <a class="paper-preview paper-link" href="assets/paper.pdf" target="_blank" rel="noopener" aria-label="Read the Trace-WAM paper (PDF, opens in a new tab)">
+      <span class="paper-preview-label">THE PAPER <span aria-hidden="true">↗</span></span>
+      <img src="assets/images/figure-1.png?v=trace-20261019" width="1896" height="673" alt="Figure 1: simulation and real-world motion annotations, Trace-WAM auxiliary learning, benchmark performance, and real-world executions." loading="lazy">
+      <span class="paper-preview-name">Trace-WAM</span>
+      <p>Learning to Act via 3D Motion Prediction for World Action Models</p>
+    </a>
+  </section>
+  <section class="wrap citation" id="citation" hidden><h2>Citation</h2><pre><code id="bibtex"></code></pre><button class="button secondary" id="copy-citation" type="button">Copy BibTeX</button><span id="copy-status" role="status"></span></section>
+</main>
+<footer class="wrap"><a class="wordmark" href="#"><span class="brand-dot"></span>Trace-WAM</a><p>Motion-auxiliary learning for World Action Models.</p><a href="#main">Back to top ↑</a></footer>
+<noscript><p class="wrap">Enable JavaScript to switch architecture views and browse benchmark tables. Videos and the paper remain available.</p></noscript>
+</body>
+</html>
