@@ -32,3 +32,4 @@
 .affiliation-row{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px;row-gap:2px}.affiliation-row sup{font-size:.75em}
 
 .corresponding-note{font-size:13px;color:var(--muted);margin:8px auto 0}
+.hero-actions .button{gap:9px}.hero-actions .button svg{flex-shrink:0}

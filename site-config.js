@@ -54,7 +54,8 @@ window.TRACEWAM_CONFIG = {
   "5 University of Science and Technology Beijing"
 ],
   paperUrl: 'assets/paper.pdf',
-  codeUrl: '',
-  arxivUrl: '',
+  codeUrl: 'https://github.com/XuHu0529/TraceWAM',
+  arxivUrl: 'https://arxiv.org/abs/2610.36840',
+  huggingfaceUrl: 'https://huggingface.co/HXX/Trace-WAM',
   bibtex: ''
 };

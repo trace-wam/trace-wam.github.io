@@ -34,9 +34,11 @@ if (config.affiliations?.length) {
   element.hidden = false;
 }
 if (config.paperUrl) $$('.paper-link').forEach(a => { a.href = config.paperUrl; });
-for (const [key, label] of [['codeUrl','Code ↗'], ['arxivUrl','arXiv ↗']]) {
-  if (!config[key]) continue;
-  const a = document.createElement('a'); a.className = 'button secondary'; a.href = config[key]; a.textContent = label; a.target = '_blank'; a.rel = 'noopener'; $('#extra-links').append(a);
+for (const [key, selector] of [['codeUrl', '.code-link'], ['arxivUrl', '.arxiv-link'], ['huggingfaceUrl', '.huggingface-link']]) {
+  $$(selector).forEach(a => {
+    if (config[key]) { a.href = config[key]; a.hidden = false; }
+    else { a.hidden = true; }
+  });
 }
 if (config.bibtex) { $('#citation').hidden = false; $('#bibtex').textContent = config.bibtex; }
 $('#copy-citation').addEventListener('click', async () => {
